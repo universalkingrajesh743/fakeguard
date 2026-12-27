@@ -1,0 +1,140 @@
+# ============================================
+# DJANGO & REST FRAMEWORK
+# ============================================
+
+# Django - Our main web framework (like the skeleton of the backend)
+django==5.0.4
+
+# Django REST Framework - Turns Django into an API server
+# This lets frontend talk to backend via JSON
+djangorestframework==3.15.1
+
+# Handles CORS - Allows our Next.js (port 3000) to talk to
+# Django (port 8000). Without this, browser blocks the requests.
+django-cors-headers==4.3.1
+
+# JWT Authentication - Login system using secure tokens
+# User logs in → gets a token → uses token for all future requests
+djangorestframework-simplejwt==5.3.1
+
+# Reads our .env file (keeps passwords/API keys out of code)
+django-environ==0.11.2
+
+# ============================================
+# DATABASE
+# ============================================
+
+# PostgreSQL connector for Python
+# PostgreSQL = our main database (stores users, results, etc.)
+psycopg2-binary==2.9.9
+
+# ============================================
+# ASYNC TASK QUEUE
+# ============================================
+
+# Celery - Runs heavy tasks in background
+# Example: ML prediction takes 2 seconds → Celery runs it
+# in background so API responds immediately
+celery==5.3.6
+
+# Redis - Super fast memory storage
+# Used as: 1) Message broker for Celery 2) Cache for API results
+redis==5.0.4
+
+# Saves Celery task results to our database
+django-celery-results==2.5.1
+
+# Runs scheduled tasks (like cron jobs)
+# Example: Update fake news trends every hour automatically
+django-celery-beat==2.6.0
+
+# ============================================
+# MACHINE LEARNING & NLP
+# ============================================
+
+# PyTorch - Deep learning framework
+# DistilBERT runs on PyTorch
+torch==2.3.0
+
+# HuggingFace Transformers - Provides DistilBERT model
+# This is the actual AI brain for detecting fake news
+transformers==4.41.0
+
+# For training metrics and evaluation
+scikit-learn==1.4.2
+
+# Data manipulation (for loading/cleaning datasets)
+pandas==2.2.2
+numpy==1.26.4
+
+# spaCy - NLP library for:
+# - Extracting specific claims from articles
+# - Named Entity Recognition (finds people, places, dates)
+spacy==3.7.4
+
+# SHAP - Explainable AI
+# Explains WHY the model said "FAKE"
+# Shows which words contributed to the prediction
+shap==0.45.0
+
+# LIME - Another XAI method (simpler alternative to SHAP)
+lime==0.2.0.1
+
+# Sentence embeddings for semantic similarity
+# Used to compare news articles with each other
+sentence-transformers==3.0.0
+
+# For training DistilBERT faster
+accelerate==0.29.3
+
+# Standard ML datasets from HuggingFace (LIAR dataset)
+datasets==2.19.0
+
+# Evaluation metrics
+evaluate==0.4.1
+
+# ============================================
+# WEB SCRAPING & ARTICLE EXTRACTION
+# ============================================
+
+# requests - Makes HTTP requests (fetch URLs, call APIs)
+requests==2.32.2
+
+# newspaper3k - Extracts article text, title, authors from URLs
+# User pastes a news URL → we extract the article text automatically
+newspaper4k
+
+# Required by newspaper3k
+lxml>=5.2.2
+
+# HTML parser
+beautifulsoup4==4.12.3
+
+# Better article extraction (backup for newspaper3k)
+trafilatura>=1.12.0
+
+# ============================================
+# GOOGLE GEMINI AI (For latest news analysis)
+# ============================================
+
+# Google's Gemini AI API
+# Used for analyzing breaking/latest news that DistilBERT
+# might not have been trained on
+google-generativeai==0.5.4
+
+# ============================================
+# IMAGE PROCESSING
+# ============================================
+
+# For image reverse search feature
+Pillow==10.3.0
+
+# ============================================
+# PRODUCTION & UTILITIES
+# ============================================
+
+# Serves static files in production efficiently
+whitenoise==6.6.0
+
+# Production web server for Django
+gunicorn==22.0.0

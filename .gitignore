@@ -1,0 +1,20 @@
+﻿# FakeGuard ignore rules
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+.env.local
+*.log
+db.sqlite3
+backend/staticfiles/
+backend/media/
+backend/ml_models/saved/
+backend/data/
+node_modules/
+.next/
+out/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
